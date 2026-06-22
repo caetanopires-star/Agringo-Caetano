@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte, Futuro Sustentável</title>
+    <style>
+        /* Configurações Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho e Navegação */
+        header {
+            background-color: #1b4332;
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #52b788;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #52b788;
+        }
+
+        /* Seção Hero (Banner Principal) */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Container de Conteúdo */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Seções Gerais */
+        section {
+            margin-bottom: 60px;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            color: #1b4332;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #52b788;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* Grid de Pilares e Monitoramento */
+        .grid-pilares, .grid-monitoramento {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 5px solid #2d6a4f;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #2d6a4f;
+            margin-bottom: 15px;
+        }
+
+        /* Estilos dos Status Dinâmicos */
+        .status-badge {
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 5px;
+            transition: all 0.3s ease;
+        }
+        .bom { background-color: #d8f3dc; color: #2d6a4f; }
+        .atencao { background-color: #ffe3e3; color: #c92a2a; }
+
+        .info-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .info-list li {
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .info-list li::before {
+            content: "•";
+            color: #52b788;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Botão de Interação */
+        .btn-interagir {
+            background-color: #52b788;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .btn-interagir:hover {
+            background-color: #40916c;
+        }
+
+        /* Estilos do Tempo do Projeto (Contador) */
+        .cronometro-container {
+            background-color: #1b4332;
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            font-size: 1.5rem;
+        }
+
+        .time-box {
+            background-color: #2d6a4f;
+            padding: 10px 20px;
+            border-radius: 5px;
+            min-width: 80px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #52b788;
+        }
+
+        .time-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #d8f3dc;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #1b4332;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 15px; }
+            nav ul li { margin: 0 10px; }
+            .hero-content h1 { font-size: 2rem; }
+            .timer { gap: 10px; font-size: 1rem; }
+            .time-box { padding: 5px 10px; min-width: 60px; }
+            .time-box span { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">AgroSustentável</div>
+            <nav>
+                <ul>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#monitoramento">Monitoramento</a></li>
+                    <li><a href="#tempo-projeto">Tempo de Projeto</a></li>
+                    <li><a href="#pilares">Pilares</a></li>
+                    <li><a href="#futuro">O Futuro</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Agro Forte, Futuro Sustentável</h1>
+            <p>O equilíbrio perfeito entre a alta produtividade no campo e a preservação do meio ambiente.</p>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <section id="sobre">
+            <h2>O Grande Desafio Atual</h2>
+            <p>Alimentar uma população global em constante crescimento exige força, tecnologia e dedicação do setor agrícola. No entanto, o verdadeiro sucesso do agro moderno não se mede apenas em toneladas colhidas, mas também no respeito e cuidado com a terra, a água e a biodiversidade. Produzir em harmonia com a natureza é o único caminho para garantir o amanhã.</p>
+        </section>
+
+        <section id="monitoramento">
+            <h2>Painel de Monitoramento Interativo</h2>
+            <p>Clique no botão abaixo para simular a leitura dos sensores em tempo real na fazenda.</p>
+            
+            <button class="btn-interagir" onclick="atualizarSensores()">Atualizar Sensores</button>
+
+            <div class="grid-monitoramento">
+                <div class="card" style="border-top-color: #795548;">
+                    <h3>Análise do Solo</h3>
+                    <p>Status atual: <span id="solo-status" class="status-badge bom">Ideal para Plantio</span></p>
+                    <ul class="info-list">
+                        <li><strong>Umidade:</strong> <span id="solo-umidade">65</span>%</li>
+                        <li><strong>Temperatura do Solo:</strong> <span id="solo-temp">22</span>°C</li>
+                        <li><strong>pH do Solo:</strong> <span id="solo-ph">6.2</span> (Neutro)</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="border-top-color: #0288d1;">
+                    <h3>Condições Climáticas</h3>
+                    <p>Status atual: <span id="clima-status" class="status-badge bom">Tempo Estável</span></p>
+                    <ul class="info-list">
+                        <li><strong>Temperatura do Ar:</strong> <span id="clima-temp">26</span>°C</li>
+                        <li><strong>Umidade do Ar:</strong> <span id="clima-umidade">58</span>%</li>
+                        <li><strong>Velocidade do Vento:</strong> <span id="clima-vento">12</span> km/h</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="tempo-projeto">
+            <h2>Tempo de Execução do Projeto</h2>
+            <p>Acompanhe há quanto tempo nossa iniciativa de agricultura sustentável está ativa coletando dados e transformando o campo.</p>
+            
+            <div class="cronometro-container">
+                <h3>O projeto sustentável está rodando há:</h3>
+                <div class="timer">
+                    <div class="time-box">
+                        <span id="dias">00</span>
+                        <div class="time-label">Dias</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="horas">00</span>
+                        <div class="time-label">Horas</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="minutos">00</span>
+                        <div class="time-label">Minutos</div>
+                    </div>
+                    <div class="time-box">
+                        <span id="segundos">00</span>
+                        <div class="time-label">Segundos</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pilares">
+            <h2>Pilares do Equilíbrio</h2>
+            <p>Para manter o agro forte e a natureza protegida, baseamos nossas ações em três conceitos essenciais:</p>
+            
+            <div class="grid-pilares">
+                <div class="card">
+                    <h3>1. Tecnologia Verde</h3>
+                    <p>Uso de inteligência artificial, drones e sensores para otimizar o uso de água e insumos, reduzindo o desperdício e o impacto ambiental no solo.</p>
+                </div>
+                <div class="card">
+                    <h3>2. Manejo Regenerativo</h3>
+                    <p>Práticas como o plantio direto, rotação de culturas e a integração lavoura-pecuária-floresta (ILPF) que recuperam a saúde do solo e sequestram carbono.</p>
+                </div>
+                <div class="card">
+                    <h3>3. Conservação Ativa</h3>
+                    <p>Preservação rigorosa de áreas de mata nativa, proteção de nascentes e criação de corredores ecológicos dentro das propriedades produtoras.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="futuro">
+            <h2>Inovação para o Amanhã</h2>
+            <p>O futuro sustentável já começou. Com o avanço da bioeconomia, dos bioinsumos (defensivos naturais) e das energias renováveis na fazenda — como a solar e o biogás —, o agro prova que é possível ser o motor econômico de um país e, ao mesmo tempo, o guardião de seus recursos naturais.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Agro Forte, Futuro Sustentável. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // 1. Função para simular a mudança dos sensores
+        function atualizarSensores() {
+            // Gerando números aleatórios lógicos
+            const soloUmidade = Math.floor(Math.random() * (80 - 40 + 1)) + 40;
+            const soloTemp = Math.floor(Math.random() * (30 - 18 + 1)) + 18;
+            const soloPh = (Math.random() * (7.0 - 5.5) + 5.5).toFixed(1);
+
+            const climaTemp = Math.floor(Math.random() * (35 - 19 + 1)) + 19;
+            const climaUmidade = Math.floor(Math.random() * (90 - 30 + 1)) + 30;
+            const climaVento = Math.floor(Math.random() * (25 - 5 + 1)) + 5;
+
+            // Inserindo na tela
+            document.getElementById('solo-umidade').innerText = soloUmidade;
+            document.getElementById('solo-temp').innerText = soloTemp;
+            document.getElementById('solo-ph').innerText = soloPh;
+
+            document.getElementById('clima-temp').innerText = climaTemp;
+            document.getElementById('clima-umidade').innerText = climaUmidade;
+            document.getElementById('clima-vento').innerText = climaVento;
+
+            // Lógica simples de mudança de Status do Solo
+            const soloStatus = document.getElementById('solo-status');
+            if (soloUmidade < 50) {
+                soloStatus.innerText = "Necessita Irrigação";
+                soloStatus.className = "status-badge atencao";
+            } else {
+                soloStatus.innerText = "Ideal para Plantio";
+                soloStatus.className = "status-badge bom";
+            }
+
+            // Lógica simples de mudança de Status do Clima
+            const climaStatus = document.getElementById('clima-status');
+            if (climaVento > 20 || climaTemp > 32) {
+                climaStatus.innerText = "Alerta: Evitar Pulverização";
+                climaStatus.className = "status-badge atencao";
+            } else {
+                climaStatus.innerText = "Tempo Estável";
+                climaStatus.className = "status-badge bom";
+            }
+        }
+
+        // 2. Lógica do Cronômetro do Tempo de Projeto
+        // Data de início fictícia do projeto (Ano, Mês-1, Dia, Hora, Minutos)
+        const dataInicio = new Date(2026, 0, 1, 8, 0, 0); 
+
+        function atualizarCronometro() {
+            const agora = new Date();
+            const diferenca = agora - dataInicio;
+
+            // Cálculos matemáticos para converter milissegundos em tempo legível
+            const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+            // Adiciona um zero à esquerda se for menor que 10
+            document.getElementById('dias').innerText = dias < 10 ? '0' + dias : dias;
+            document.getElementById('horas').innerText = horas < 10 ? '0' + horas : horas;
+            document.getElementById('minutos').innerText = minutos < 10 ? '0' + minutos : minutos;
+            document.getElementById('segundos').innerText = segundos < 10 ? '0' + segundos : segundos;
+        }
+
+        // Executa o cronômetro a cada 1 segundo
+        setInterval(atualizarCronometro, 1000);
+        atualizarCronometro(); // Executa imediatamente ao abrir a página
+    </script>
+</body>
+</html>
